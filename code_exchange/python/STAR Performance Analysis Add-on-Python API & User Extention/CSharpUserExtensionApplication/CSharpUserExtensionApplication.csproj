@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2b97e15c-1362-4726-8750-7e57a19c4e84}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CSharpUserExtensionApplication</RootNamespace>
+    <AssemblyName>STARExtractVolumetricDeformation</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>latest</LangVersion>
+    <Nullable>annotations</Nullable>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+  <!--
+    Auto-discover OpticStudio install directory for ZOSAPI references.
+    Override if needed:  msbuild /p:ZemaxRoot="C:\path\to\OpticStudio"
+    or set the ZemaxRoot environment variable.
+    If multiple OpticStudio versions are installed, the highest (alphabetically last)
+    is picked automatically; override ZemaxRoot to pin a specific version.
+  -->
+  <PropertyGroup>
+    <_ZemaxAnsysDirs Condition="Exists('C:\Program Files')">$([System.IO.Directory]::GetDirectories('C:\Program Files', 'Ansys Zemax OpticStudio*'))</_ZemaxAnsysDirs>
+    <_ZemaxLegacyDirs Condition="Exists('C:\Program Files')">$([System.IO.Directory]::GetDirectories('C:\Program Files', 'Zemax OpticStudio*'))</_ZemaxLegacyDirs>
+    <ZemaxRoot Condition="'$(ZemaxRoot)'=='' AND '$(_ZemaxAnsysDirs)'!=''">$(_ZemaxAnsysDirs.Substring($([MSBuild]::Add($(_ZemaxAnsysDirs.LastIndexOf(';')), 1))))</ZemaxRoot>
+    <ZemaxRoot Condition="'$(ZemaxRoot)'=='' AND '$(_ZemaxLegacyDirs)'!=''">$(_ZemaxLegacyDirs.Substring($([MSBuild]::Add($(_ZemaxLegacyDirs.LastIndexOf(';')), 1))))</ZemaxRoot>
+    <ZemaxUserLibs>$(USERPROFILE)\Documents\Zemax\ZOS-API\Libraries</ZemaxUserLibs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+	
+    <Reference Include="System.Xml" />
+    <Reference Include="ZOSAPI">
+      <HintPath>$(ZemaxRoot)\ZOSAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ZOSAPI_Interfaces">
+      <HintPath>$(ZemaxRoot)\ZOSAPI_Interfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ZOSAPI_NetHelper">
+      <HintPath>$(ZemaxUserLibs)\ZOSAPI_NetHelper.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+	
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="app.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

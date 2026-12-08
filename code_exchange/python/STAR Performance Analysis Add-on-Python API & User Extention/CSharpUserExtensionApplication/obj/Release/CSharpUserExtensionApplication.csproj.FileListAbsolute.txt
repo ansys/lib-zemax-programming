@@ -1,0 +1,6 @@
+C:\Users\mschlich\Documents\Zemax\ZOS-API Projects\CSharpUserExtensionApplication\CSharpUserExtensionApplication\bin\Release\STARExtractVolumetricDeformation.exe
+C:\Users\mschlich\Documents\Zemax\ZOS-API Projects\CSharpUserExtensionApplication\CSharpUserExtensionApplication\bin\Release\STARExtractVolumetricDeformation.pdb
+C:\Users\mschlich\Documents\Zemax\ZOS-API Projects\CSharpUserExtensionApplication\CSharpUserExtensionApplication\obj\Release\CSharpUserExtensionApplication.csproj.AssemblyReference.cache
+C:\Users\mschlich\Documents\Zemax\ZOS-API Projects\CSharpUserExtensionApplication\CSharpUserExtensionApplication\obj\Release\CSharpUserExtensionApplication.csproj.CoreCompileInputs.cache
+C:\Users\mschlich\Documents\Zemax\ZOS-API Projects\CSharpUserExtensionApplication\CSharpUserExtensionApplication\obj\Release\STARExtractVolumetricDeformation.exe
+C:\Users\mschlich\Documents\Zemax\ZOS-API Projects\CSharpUserExtensionApplication\CSharpUserExtensionApplication\obj\Release\STARExtractVolumetricDeformation.pdb
