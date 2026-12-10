@@ -10,6 +10,11 @@ This repository maintains boilerplate code, sample code shipped with OpticStudio
 
 The ZOS-API is backward compatible so most examples should work on any version of OpticStudio, as long as the leveraged features are available in that version.
 
+## Directories
+
+- **Examples**: has a set of fully formed examples in each language which you can also find with the Zemax installer.
+- **Snippets**: contains a set of short useful functions or code blocks for leveraging Zemax.
+- **Code_Exchange**: is a collection of tools and scripts to perform various automations or analyses with Zemax.
 
 ## Dependencies
 
