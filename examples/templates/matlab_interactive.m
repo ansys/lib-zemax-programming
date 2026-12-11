@@ -47,6 +47,7 @@ else
     %
     % For example, entering the following line in the command window will allow you to
     % use `TheSystem` to interact with the optical system open in OpticStudio.
+    %   TheApplication = MATLABZOSConnection
     % 	TheSystem = TheApplication.PrimarySystem
 end
 end
